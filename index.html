@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Forgot Password</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, purple, #36013f);
+    }
+
+    .container {
+      background: #fff;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    p {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #36013f;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: purple;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #36013f;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .back-link {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .back-link a {
+      text-decoration: none;
+      color: #36013f;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Forgot Password</h2>
+    <p>Enter your email and we’ll send you a reset link.</p>
+
+    <form id="forgotForm">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="example@email.com" required />
+
+      <button type="submit">Send Reset Link</button>
+    </form>
+
+    <div id="message" class="message"></div>
+
+    <div class="back-link">
+      <a href="#">Back to Login</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("forgotForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+
+      if (!email) {
+        message.textContent = "Please enter your email address.";
+        message.className = "message error";
+        return;
+      }
+
+      // Simulate password reset process
+      message.textContent = "If this email exists, a reset link has been sent.";
+      message.className = "message success";
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
